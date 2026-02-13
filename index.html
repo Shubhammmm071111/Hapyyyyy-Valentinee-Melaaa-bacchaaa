@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Myyy Sweetheart 💖</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+background:black;
+overflow:hidden;
+font-family:'Segoe UI',sans-serif;
+color:white;
+text-align:center;
+cursor:none;
+}
+
+/* CANVAS */
+canvas{
+position:fixed;
+top:0;left:0;
+z-index:-1;
+}
+
+/* MOUSE TRAIL */
+.trail{
+position:fixed;
+width:12px;height:12px;
+background:#ff1a75;
+border-radius:50%;
+pointer-events:none;
+box-shadow:0 0 15px #ff1a75;
+animation:fadeTrail .5s forwards;
+}
+@keyframes fadeTrail{to{opacity:0;transform:scale(0);}}
+
+/* 3D HEART */
+.heart3d{
+font-size:150px;
+margin-top:20vh;
+animation:rotate 6s linear infinite, beat 1s infinite;
+text-shadow:0 0 30px red,0 0 60px #ff1a75;
+cursor:pointer;
+transition:1s;
+}
+@keyframes rotate{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.split{transform:scale(0);opacity:0;}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#ff1a75;
+color:white;
+cursor:pointer;
+margin-top:20px;
+box-shadow:0 0 15px #ff1a75;
+}
+
+/* PAGE 2 */
+.page2{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:radial-gradient(circle,#1a0000,#000);
+opacity:0;visibility:hidden;
+transition:2s;
+overflow:auto;
+padding:40px;
+}
+.page2.active{opacity:1;visibility:visible;}
+
+/* Neon Stroke Text */
+.neon{
+font-size:40px;
+color:#fff;
+text-shadow:
+0 0 5px #ff4da6,
+0 0 10px #ff4da6,
+0 0 20px #ff1a75,
+0 0 40px #ff0066;
+animation:flicker 2s infinite alternate;
+}
+@keyframes flicker{from{opacity:.8}to{opacity:1}}
+
+/* Love Letter */
+.love-letter{
+font-family:cursive;
+font-size:24px;
+max-width:900px;
+margin:auto;
+line-height:2;
+white-space:pre-wrap;
+text-shadow:0 0 10px #ff4da6;
+}
+
+/* Fire Heart */
+.fire{
+position:fixed;
+bottom:10px;
+left:50%;
+transform:translateX(-50%);
+font-size:40px;
+animation:fire 1s infinite alternate;
+}
+@keyframes fire{
+from{text-shadow:0 0 10px red}
+to{text-shadow:0 0 30px orange}
+}
+
+/* Confetti */
+.confetti{
+position:fixed;
+width:8px;height:8px;
+background:#ff1a75;
+animation:fall 4s linear forwards;
+}
+@keyframes fall{to{transform:translateY(100vh);opacity:0;}}
+
+/* Shake */
+@keyframes shake{
+0%,100%{transform:translateX(0)}
+25%{transform:translateX(-10px)}
+75%{transform:translateX(10px)}
+}
+.shake{animation:shake .5s;}
+
+.progress{
+width:80%;
+height:20px;
+background:#333;
+margin:20px auto;
+border-radius:20px;
+overflow:hidden;
+}
+.progress-bar{
+height:100%;
+background:#ff1a75;
+width:0%;
+animation:fill 4s forwards;
+}
+@keyframes fill{to{width:100%}}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="heart3d" onclick="openHeart()" ondblclick="secret()" id="heart">❤️</div>
+<button onclick="openHeart()">Open My Heart 💌</button>
+
+<div class="page2" id="page2">
+
+<h1 class="neon">
+Happy Valentine’s Day  
+Myyy Sweetheart Meliii Budbakkk Maalkinnnn Jiiiii ❤️
+</h1>
+
+<div class="love-letter" id="letter"></div>
+
+<h2>Days Since 10 August 2025: <span id="days"></span></h2>
+
+<div class="progress"><div class="progress-bar"></div></div>
+<h3>My Love For You 100% 💖</h3>
+
+<h2>Countdown To Next Valentine: <span id="valentine"></span></h2>
+
+<h2>Will You Always Be Mine? 💘</h2>
+<button onclick="yesLove()">YES 💖</button>
+<button id="noBtn" onmouseover="moveNo()">NO 😈</button>
+
+<div class="fire">❤️🔥</div>
+
+</div>
+
+<script>
+
+/* Canvas Particle Engine */
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+let particles=[];
+for(let i=0;i<120;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2,
+d:Math.random()*1
+});
+}
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="rgba(255,0,100,0.7)";
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+p.y-=p.d;
+if(p.y<0)p.y=canvas.height;
+});
+requestAnimationFrame(draw);
+}
+draw();
+
+/* Mouse Trail */
+document.addEventListener("mousemove",e=>{
+let t=document.createElement("div");
+t.className="trail";
+t.style.left=e.pageX+"px";
+t.style.top=e.pageY+"px";
+document.body.appendChild(t);
+setTimeout(()=>t.remove(),500);
+});
+
+/* Open */
+function openHeart(){
+document.getElementById("heart").classList.add("split");
+setTimeout(()=>document.getElementById("page2").classList.add("active"),1000);
+confettiExplosion();
+loveRain();
+}
+
+/* Typing */
+const msg=`Myyy Sweetheart Meliii Budbakkk Maalkinnnn Jiiiii ❤️
+
+From 10 August 2025,
+you became my forever.
+
+You are my peace,
+my happiness,
+my everything.
+
+I will always choose you.
+Forever. 💖`;
+let i=0;
+function type(){
+if(i<msg.length){
+document.getElementById("letter").innerHTML+=msg.charAt(i);
+i++;
+setTimeout(type,25);
+}}
+type();
+
+/* Counters */
+const start=new Date("August 10, 2025");
+const now=new Date();
+document.getElementById("days").innerText=
+Math.floor((now-start)/(1000*60*60*24))+" Days 💘";
+
+const nextVal=new Date(new Date().getFullYear()+1,1,14);
+document.getElementById("valentine").innerText=
+Math.floor((nextVal-now)/(1000*60*60*24))+" Days ❤️";
+
+/* Confetti */
+function confettiExplosion(){
+for(let i=0;i<150;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.top="-10px";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),4000);
+}
+document.body.classList.add("shake");
+setTimeout(()=>document.body.classList.remove("shake"),500);
+}
+
+/* Love Rain */
+function loveRain(){
+setInterval(()=>{
+let t=document.createElement("div");
+t.innerHTML="I LOVE YOU MELIII ❤️";
+t.style.position="fixed";
+t.style.top="-20px";
+t.style.left=Math.random()*100+"vw";
+t.style.color="#ff4da6";
+t.style.animation="fall 5s linear";
+document.body.appendChild(t);
+setTimeout(()=>t.remove(),5000);
+},300);
+}
+
+function yesLove(){alert("Forever Yours 💖");}
+function moveNo(){
+let btn=document.getElementById("noBtn");
+btn.style.position="absolute";
+btn.style.top=Math.random()*80+"%";
+btn.style.left=Math.random()*80+"%";
+}
+function secret(){alert("Secret Love Mode Activated 💖");}
+
+</script>
+
+</body>
+</html>
